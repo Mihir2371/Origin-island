@@ -1,0 +1,6 @@
+{
+  "name": "Island",
+  "description": "Ultra-lightweight obsidian-glass capsule overlay for timers, recording, media, navigation ETA, and Copy & Go actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

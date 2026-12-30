@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer 1dp specular border (#38FFFFFF -> #0DFFFFFF) -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:endColor="@color/glass_rim_bottom"
+                android:startColor="@color/glass_rim_top"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Inner #E80D0F12 obsidian fill inset by 1dp -->
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <solid android:color="@color/glass_fill" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">Island</string>
+    <string name="accessibility_service_description">Displays an ultra-lightweight floating capsule directly beneath the display notch for timers, media, navigation, recording status, and Copy &amp; Go actions.</string>
+
+    <!-- Foreground Service Notification -->
+    <string name="fg_channel_name">Island Core Service</string>
+    <string name="fg_channel_desc">Minimal silent notification keeping Island active under Android memory management.</string>
+    <string name="fg_notif_title">Island active</string>
+    <string name="fg_notif_text">Ready below the notch</string>
+
+    <!-- Control Screen Header -->
+    <string name="hero_subtitle">Obsidian capsule · Zero-blur · &lt;40 MB PSS</string>
+    <string name="master_title">Master Island</string>
+    <string name="master_subtitle">Show floating capsule below notch</string>
+    <string name="status_active">ACTIVE</string>
+    <string name="status_paused">PAUSED</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Missing</string>
+    <string name="status_oem_blocked">Blocked</string>
+    <string name="status_na">N/A</string>
+
+    <!-- Preview Bar -->
+    <string name="preview_section_label">LIVE CAPSULE PREVIEW</string>
+    <string name="preview_clock">Clock</string>
+    <string name="preview_record">Rec</string>
+    <string name="preview_media">Media</string>
+    <string name="preview_nav">Nav</string>
+    <string name="preview_copy">Copy</string>
+    <string name="preview_generic">Alert</string>
+    <string name="preview_hint">Tap a chip to render that exact capsule beneath the notch (or inline if accessibility is off).</string>
+
+    <!-- Permission & LMKD Health -->
+    <string name="health_section_label">PRIVILEGE &amp; LMKD HEALTH</string>
+    <string name="health_notif_listener">Notification Listener</string>
+    <string name="health_accessibility">Accessibility Overlay</string>
+    <string name="health_write_secure">WRITE_SECURE_SETTINGS</string>
+    <string name="health_dump">DUMP (diagnostics)</string>
+    <string name="health_battery">Battery Whitelist (Doze)</string>
+    <string name="health_fg_service">Foreground Service</string>
+    <string name="health_post_notif">Notification Permission</string>
+    <string name="health_lmkd_tier">Process Tier (Non-Root)</string>
+    <string name="health_pss_label">Memory (Total PSS)</string>
+    <string name="health_refresh">Refresh</string>
+    <string name="health_open_a11y">Overlay</string>
+    <string name="health_open_notif">Listener</string>
+    <string name="health_lmkd_note">Max non-root priority combines specialUse foreground service, bound AccessibilityService, NotificationListenerService, appops, and active standby bucket. True /proc/pid/oom_score_adj writes require root.</string>
+    <string name="adb_hint_title">One-Time ADB Setup</string>
+    <string name="adb_hint_body">Run scripts/grant_adb.sh once over USB or Wireless Debugging. It verifies grants, memory, and oom_adj, then disables ADB and kills the daemon.</string>
+    <string name="btn_copy_adb">Copy Command</string>
+    <string name="toast_adb_copied">ADB setup command copied</string>
+    <string name="toast_copied_payload">Copied to clipboard</string>
+    <string name="toast_feature_disabled">Enable Master Island &amp; category first</string>
+    <string name="toast_inline_preview">Previewing inline (enable Accessibility for notch overlay)</string>
+
+    <!-- Feature Toggles -->
+    <string name="features_section_label">CAPSULE MODULES</string>
+    <string name="toggle_clock_title">Clock</string>
+    <string name="toggle_clock_sub">Timers, stopwatches, and snoozed alarms</string>
+    <string name="toggle_record_title">Audio &amp; Screen Recording</string>
+    <string name="toggle_record_sub">Live recording indicator with elapsed time</string>
+    <string name="toggle_media_title">Media Playback</string>
+    <string name="toggle_media_sub">Active track title and playback controls</string>
+    <string name="toggle_nav_title">Navigation / Commute ETA</string>
+    <string name="toggle_nav_sub">Google Maps and transit ETA mirroring</string>
+    <string name="toggle_generic_title">Generic Notifications</string>
+    <string name="toggle_generic_sub">Fallback capsule for other apps</string>
+
+    <!-- Copy & Go Section -->
+    <string name="copygo_section_label">COPY &amp; GO PAYLOADS</string>
+    <string name="toggle_copygo_title">Copy &amp; Go</string>
+    <string name="toggle_copygo_sub">Actionable chip for copied structured text</string>
+    <string name="toggle_copygo_phone_title">Phone Numbers</string>
+    <string name="toggle_copygo_phone_sub">Quick Dial action for copied numbers</string>
+    <string name="toggle_copygo_url_title">URLs &amp; Links</string>
+    <string name="toggle_copygo_url_sub">Quick Open action for http/https links</string>
+    <string name="toggle_copygo_meeting_title">Meeting &amp; Event Text</string>
+    <string name="toggle_copygo_meeting_sub">Copy or add calendar invites &amp; codes</string>
+    <string name="toggle_copygo_autodismiss_title">Auto-Dismiss Copy &amp; Go</string>
+    <string name="toggle_copygo_autodismiss_sub">Hide chip automatically after 5 seconds</string>
+
+    <!-- Interaction Section -->
+    <string name="interaction_section_label">INTERACTION &amp; PERFORMANCE</string>
+    <string name="toggle_gestures_title">Gesture Controls</string>
+    <string name="toggle_gestures_sub">Tap expand, hold open, swipe dismiss or collapse</string>
+    <string name="toggle_spring_title">120Hz Spring Animations</string>
+    <string name="toggle_spring_sub">Disable for instant show/hide &amp; minimum overhead</string>
+
+    <!-- Pill Default Action Labels -->
+    <string name="action_open">Open</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_play">Play</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="action_call">Call</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_event">Event</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_island_pill">Island status capsule. Tap to expand or collapse.</string>
+    <string name="cd_category_icon">Category icon</string>
+    <string name="cd_status_indicator">Live status indicator</string>
+    <string name="cd_primary_action">Primary capsule action</string>
+    <string name="cd_secondary_action">Secondary capsule action</string>
+    <string name="cd_app_emblem">Island emblem</string>
+    <string name="cd_refresh_health">Refresh permission and memory health</string>
+</resources>
