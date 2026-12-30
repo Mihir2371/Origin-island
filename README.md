@@ -38,3 +38,13 @@ What the script performs:
 - **OriginOS / OEM Restrictions**: Vivo/iQOO OriginOS may throttle Accessibility or Notification Listener bindings after reboot even when present in `Settings.Secure`; `PermissionHealthChecker` flags this clearly as `Blocked` vs `Missing` vs `Granted`.
 - **`lmkd` / `oom_score_adj`**: True `-1000`/`-800` writes to `/proc/<pid>/oom_score_adj` and `ro.lmk.*` overrides require root/kernel privileges. Non-root apps rely on the combined `specialUse` foreground service + bound `AccessibilityService` overlay + bound `NotificationListenerService` + `appops` + `active` standby bucket stack (`FOREGROUND_APP_ADJ` / `PERCEPTIBLE_APP_ADJ`).
 - **Build SDK Note**: `minSdk = 29` and `targetSdk = 35` are configured as requested. The build container provides Android SDK 36/37 pre-installed, so `compileSdk` uses the installed SDK 37 platform.
+
+## GitHub Actions Auto-Compile & Signing
+
+`.github/workflows/build.yml` runs on every push/PR to `main`/`master` and manual dispatch:
+- **Debug APK (`island-debug-apk`)**: Automatically restores gitignored `debug.keystore` from `debug.keystore.base64` (matching AI Studio debug builds) and runs `testDebugUnitTest` + `assembleDebug`.
+- **Release APK (R8 minified & shrunk)**: Uses `app/build.gradle.kts` signing env vars (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`, alias `upload`). To produce production-signed release APKs, add these repository secrets in GitHub (**Settings → Secrets and variables → Actions**):
+  - `KEYSTORE_BASE64`: Base64-encoded `my-upload-key.jks` (`base64 -w 0 my-upload-key.jks`)
+  - `STORE_PASSWORD`: Keystore password
+  - `KEY_PASSWORD`: Key password for alias `upload`
+- If those secrets are not configured yet, CI still verifies R8 minification/shrinking with an ephemeral runner-only keystore (deleted immediately after build) and labels the artifact `island-release-ci-verify-only`.
